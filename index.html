@@ -50,6 +50,8 @@ a{color:inherit}
 .btn.sm{padding:8px 14px;font-size:.88rem}
 .btn.solid{background:var(--blue);color:#fff}
 .btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn[aria-disabled="true"]{border-color:var(--line);color:var(--sub);cursor:not-allowed;opacity:.75}
+.btn[aria-disabled="true"]:hover{background:none;color:var(--sub)}
 
 /* case deck */
 .deck{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;min-height:420px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(14,19,48,.04),0 12px 32px rgba(14,19,48,.06)}
@@ -147,6 +149,14 @@ summary:hover .s{color:var(--blue)}
 .apps .desc{margin-top:14px;font-size:.98rem}
 .apps .dots{margin-top:14px}
 .apps .links{margin-top:22px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:40px}
+.products article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.products h3{font-size:1.55rem;letter-spacing:-.03em;line-height:1.25}
+.products .when{font-size:.88rem;color:var(--blue);font-weight:600;margin-top:5px}
+.products .desc{margin-top:14px;font-size:.95rem}
+.products .dots{margin-top:14px}
+.products .stack{margin-top:auto;padding-top:20px}
+.products .links{margin-top:18px}
 
 /* ai section */
 .ai-sub{margin-top:56px;font-size:1.2rem;letter-spacing:-.02em;font-weight:700}
@@ -197,7 +207,7 @@ summary:hover .s{color:var(--blue)}
 @media (max-width:860px){
   body{font-size:16px}
   .hero{padding:48px 0 72px}
-  .hero .wrap,.cols,.apps,.cv{grid-template-columns:1fr;gap:32px}
+  .hero .wrap,.cols,.apps,.products,.cv{grid-template-columns:1fr;gap:32px}
   .facts{grid-template-columns:repeat(2,1fr);gap:20px}
   .facts.facts-3{grid-template-columns:repeat(2,1fr)}
   .sec{padding:64px 0}
@@ -210,7 +220,7 @@ summary:hover .s{color:var(--blue)}
   .deck{min-height:0}
   .nav-toggle{display:block}
   .nav ul{position:absolute;top:58px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 0;max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:.95rem}
-  .nav[data-open="true"] ul{max-height:320px}
+  .nav[data-open="true"] ul{max-height:380px}
   .nav ul li{padding:0 28px}
   .nav ul li a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
   .nav ul li:last-child a{border-bottom:0}
@@ -239,10 +249,10 @@ summary:hover .s{color:var(--blue)}
     <ul id="nav-list">
       <li><a href="#work">프로젝트</a></li>
       <li><a href="#apps">출시한 앱</a></li>
+      <li><a href="#products">개인 제품</a></li>
       <li><a href="#ai">AI 활용</a></li>
       <li><a href="#cv">이력</a></li>
       <li><a href="#contact">연락처</a></li>
-      <!-- TODO: 다음 세션에서 실제 PDF 파일 경로로 교체. href="resume.pdf" 또는 Google Drive 공유 링크 -->
       <li><a href="resume.pdf" download>이력서</a></li>
     </ul>
   </div>
@@ -256,7 +266,6 @@ summary:hover .s{color:var(--blue)}
       <p class="lede">앱과 관리자 웹을 만들고 스토어 출시·운영까지 맡습니다. 문제가 보인 화면에서 멈추지 않고 서버 쿼리와 빌드 설정까지 내려가 원인을 고칩니다.</p>
       <div class="links">
         <a class="btn solid" href="#work">프로젝트 보기</a>
-        <!-- TODO: 다음 세션에서 실제 PDF 경로로 교체 -->
         <a class="btn" href="resume.pdf" download>이력서 받기</a>
         <a class="btn" href="#contact">연락하기</a>
       </div>
@@ -528,6 +537,46 @@ summary:hover .s{color:var(--blue)}
   </div>
 </section>
 
+<section class="sec" id="products">
+  <div class="wrap">
+    <h2>개인 제품</h2>
+    <p class="intro">직접 기획하고 공개 운영까지 이어 간 제품입니다. 앱 상태는 정식 출시와 비공개 테스트를 구분해 적었습니다.</p>
+    <div class="products">
+      <article class="v-reveal">
+        <h3>Linkting</h3>
+        <p class="when">웹 운영 · Android 비공개 테스트</p>
+        <p class="desc">격자 조각을 회전해 모든 칸을 하나의 길로 연결하는 일일 논리 퍼즐입니다. 웹과 Android가 같은 퍼즐 경험을 공유하면서 플랫폼 기능만 분리했습니다.</p>
+        <ul class="dots">
+          <li>Expo Router와 React Native Web으로 공통 UI·퍼즐 로직 구성</li>
+          <li>입문 5단계, 일일 무료 퍼즐, 보상형 연습 문제와 로컬 기록 설계</li>
+          <li>정답 검증이 포함된 퍼즐 생성기와 회귀 테스트로 콘텐츠 품질 관리</li>
+        </ul>
+        <p class="stack">Expo · React Native Web · TypeScript · Netlify · EAS</p>
+        <div class="links">
+          <a class="btn sm" href="https://linkting.netlify.app" target="_blank" rel="noopener">운영 사이트</a>
+        </div>
+      </article>
+
+      <article class="v-reveal">
+        <h3>Game Tools</h3>
+        <p class="when">웹 운영 · 공식 쿠폰 자동 수집</p>
+        <p class="desc">신작 모바일 게임의 뽑기 확률과 공식 쿠폰을 한곳에서 확인하는 팬 메이드 도구입니다. 출처가 검증된 정보만 운영 데이터로 반영합니다.</p>
+        <ul class="dots">
+          <li>독립 시행 확률과 목표 확률별 필요 횟수·비용을 브라우저에서 계산</li>
+          <li>Playwright 수집기가 공식 공지만 확인하고 검증 실패 시 기록 중단</li>
+          <li>GA4 Data API 기반 비공개 운영 대시보드로 유입과 콘텐츠 이용 확인</li>
+        </ul>
+        <p class="stack">Next.js 16 · React 19 · TypeScript · Playwright · Netlify Functions</p>
+        <div class="links">
+          <a class="btn sm" href="https://gameting.netlify.app" target="_blank" rel="noopener">운영 사이트</a>
+          <a class="btn sm" href="https://github.com/bangmim/game-tools" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="ai">
   <div class="wrap">
     <h2>AI와 일하는 방식</h2>
@@ -546,7 +595,7 @@ summary:hover .s{color:var(--blue)}
       <li><b>Figma → 화면 → API 자동화 파이프라인</b> — 기획이 바뀌면 변경 지점을 감지해 화면 조립, API 연결, 테스트 작성까지 이어 실행</li>
       <li><b>개발 사이클 관리 MCP</b> — 계획·설계·구현·검증·반복 상태를 저장하고 다음 단계 진입 조건을 체크</li>
       <li><b>코드 품질 분석 MCP</b> — 스펙과 구현 간 격차를 분석해 체크포인트와 회귀 규칙을 자동 관리</li>
-      <li><b>검증 하네스</b> — 각 단계마다 통과 기준을 두고 못 넘으면 다음으로 못 가게 함. 디자인·구현 격차와 설계 위반을 조기 차단</li>
+      <li><b>검증 하네스</b> — 여러 저장소에 PLAN·작업 규칙·PR 검사·CI 실패 추적을 같은 방식으로 설치하고, 사용자 설정은 업데이트 중에도 보존. <a href="https://github.com/bangmim/codex-harness" target="_blank" rel="noopener">Codex</a> · <a href="https://github.com/bangmim/claude-harness" target="_blank" rel="noopener">Claude</a></li>
     </ul>
 
     <h3 class="ai-sub">AI가 흔히 틀리는 지점에 게이트</h3>
@@ -584,10 +633,8 @@ summary:hover .s{color:var(--blue)}
     <div class="links">
       <a class="btn solid" href="mailto:akiyun10@gmail.com">이메일 보내기</a>
       <a class="btn" href="https://github.com/bangmim" target="_blank" rel="noopener">GitHub</a>
-      <!-- TODO: LinkedIn 가입 후 실제 URL로 교체 (예: https://www.linkedin.com/in/parkmihyun-xxxx) -->
-      <a class="btn" href="#linkedin" rel="noopener">LinkedIn</a>
+      <span class="btn" aria-disabled="true">LinkedIn 준비 중</span>
       <a class="btn" href="https://github.com/bangmim/my-frontend-portfolio" target="_blank" rel="noopener">이 포트폴리오 저장소</a>
-      <!-- TODO: 다음 세션에서 실제 PDF 경로로 교체 -->
       <a class="btn" href="resume.pdf" download>이력서 PDF</a>
     </div>
   </div>
