@@ -14,190 +14,189 @@
 <meta name="twitter:description" content="React Native 앱과 React 웹을 만들고, 스토어 출시와 운영까지 책임집니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#2338ff; --blue-deep:#1626c9; --yellow:#ffe100; --ink:#0e1330;
-  --sub:#565d82; --line:#e3e5ec; --tint:#f5f6f8; --bg:#fff;
-  --wrap:1120px;
+  --blue:#2f5fd0; --blue-soft:#eef3fc; --ink:#16181d; --body:#30343c;
+  --sub:#69707d; --mute:#9aa1ad; --line:#e8eaee; --tint:#f7f8fa; --bg:#fff;
+  --wrap:1080px; --r:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  color:var(--ink);background:var(--bg);font-size:17px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body{font-family:"Pretendard Variable","Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--body);background:var(--bg);font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{color:var(--ink)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
-::selection{background:var(--yellow);color:var(--ink)}
+::selection{background:var(--blue-soft);color:var(--ink)}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
-.nav strong{font-weight:700}
-.nav ul{display:flex;gap:24px;list-style:none;font-size:.92rem}
-.nav a{text-decoration:none;opacity:.8}
-.nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:6px;text-decoration-thickness:3px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav strong{font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:.875rem}
+.nav a{text-decoration:none;color:var(--sub);transition:color .15s}
+.nav a:hover{color:var(--ink)}
 
 /* hero */
-.hero{padding:72px 0 96px}
-.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.16;letter-spacing:-.035em;font-weight:700}
-.hero .meta{margin-top:18px;font-size:.95rem;font-weight:600;color:var(--blue);letter-spacing:-.01em}
-.hero .lede{margin-top:14px;font-size:1.08rem;max-width:30em;color:var(--sub)}
-.links{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid var(--blue);color:var(--blue);background:none;cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--blue);color:#fff}
-.btn.sm{padding:8px 14px;font-size:.88rem}
-.btn.solid{background:var(--blue);color:#fff}
-.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
-.btn[aria-disabled="true"]{border-color:var(--line);color:var(--sub);cursor:not-allowed;opacity:.75}
-.btn[aria-disabled="true"]:hover{background:none;color:var(--sub)}
+.hero{padding:96px 0 112px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.2;letter-spacing:-.035em;font-weight:700}
+.hero .meta{margin-top:22px;font-size:.875rem;font-weight:500;color:var(--sub)}
+.hero .lede{margin-top:12px;font-size:1.0625rem;max-width:30em;color:var(--body)}
+.links{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.875rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s,background .15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.sm{padding:8px 14px;font-size:.8125rem;border-radius:8px}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn[aria-disabled="true"]{color:var(--mute);cursor:not-allowed;background:var(--tint)}
+.btn[aria-disabled="true"]:hover{border-color:var(--line);color:var(--mute)}
 
 /* case deck */
-.deck{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;min-height:420px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(14,19,48,.04),0 12px 32px rgba(14,19,48,.06)}
-.deck-top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--blue);font-weight:600}
-.deck h2{font-size:.85rem;font-weight:500;color:var(--sub);margin-top:24px}
-.deck .symptom{font-size:1.5rem;line-height:1.35;font-weight:700;letter-spacing:-.02em;margin-top:6px}
-.deck .cause-box{margin-top:24px;padding-top:20px;border-top:2px dashed var(--line);flex:1}
+.deck{background:#fff;color:var(--body);border:1px solid var(--line);border-radius:18px;padding:28px 28px 24px;min-height:400px;display:flex;flex-direction:column}
+.deck-top{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--sub);font-weight:500}
+.deck h2{font-size:.8125rem;font-weight:500;color:var(--mute);margin-top:24px}
+.deck .symptom{font-size:1.375rem;line-height:1.4;font-weight:700;letter-spacing:-.02em;margin-top:6px;color:var(--ink)}
+.deck .cause-box{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);flex:1}
 .deck .cause-box h2{margin-top:0}
-.deck .cause{font-size:1.1rem;line-height:1.6;font-weight:600;margin-top:8px}
-.deck .cause span,summary .c span,.hl{background:linear-gradient(transparent 55%,var(--yellow) 55%);padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.deck .fix{margin-top:12px;font-size:.92rem;color:var(--sub)}
-.deck .impact{margin-top:6px;font-size:.92rem;color:var(--ink);font-weight:600}
-.deck .hidden-hint{margin-top:8px;color:#9aa0c4}
+.deck .cause{font-size:1.0625rem;line-height:1.6;font-weight:600;margin-top:8px;color:var(--blue)}
+.deck .fix{margin-top:12px;font-size:.875rem;color:var(--sub)}
+.deck .impact{margin-top:6px;font-size:.875rem;color:var(--ink);font-weight:600}
+.deck .hidden-hint{margin-top:8px;color:var(--mute);font-size:.9375rem}
 .deck .reveal{animation:rise .35s ease forwards}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .deck-actions{display:flex;gap:10px;margin-top:20px}
-.deck-actions button{font-family:inherit;font-size:.95rem;font-weight:600;border-radius:10px;padding:12px 18px;cursor:pointer;border:2px solid var(--line);background:none;color:var(--ink)}
-.deck-actions #dPrev{min-width:92px}
+.deck-actions button{font-family:inherit;font-size:.875rem;font-weight:600;border-radius:10px;padding:12px 18px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.deck-actions #dPrev{min-width:88px}
 .deck-actions .primary{background:var(--blue);color:#fff;border-color:var(--blue);flex:1}
 .deck-actions .primary:hover{background:var(--ink);border-color:var(--ink)}
-.deck-actions button:focus-visible{outline-color:var(--ink)}
 
 /* sections */
-.sec{padding:88px 0}
+.sec{padding:104px 0}
 .sec.tinted{background:var(--tint)}
-.sec > .wrap > h2{font-size:clamp(1.7rem,3.2vw,2.3rem);letter-spacing:-.03em;line-height:1.25;font-weight:700}
-.sec > .wrap > h2::before{content:"";display:block;width:44px;height:8px;background:var(--blue);margin-bottom:18px}
-.sec > .wrap > .intro{color:var(--sub);margin-top:10px;max-width:38em}
+.sec > .wrap > h2{font-size:clamp(1.5rem,2.6vw,1.875rem);letter-spacing:-.03em;line-height:1.3;font-weight:700}
+.sec > .wrap > .intro{color:var(--sub);margin-top:10px;max-width:40em;font-size:.9375rem}
 
 /* project */
-.project{margin-top:56px}
-.project + .project{margin-top:88px;padding-top:72px;border-top:1px solid var(--line)}
-.project h3{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.035em;line-height:1.15}
-.project .tag{margin-top:12px;font-size:1.08rem;max-width:34em}
-.project .headline{margin-top:16px;font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.5;max-width:40em}
-.project .headline b{color:var(--blue);background:linear-gradient(transparent 55%,var(--yellow) 55%);padding:0 2px}
-.ai-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--blue);background:var(--tint);border:1px solid var(--line);padding:5px 11px;border-radius:999px;margin-top:14px;letter-spacing:-.01em}
-.ai-badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin-top:32px}
+.project{margin-top:48px}
+.project + .project{margin-top:88px;padding-top:80px;border-top:1px solid var(--line)}
+.project h3{font-size:clamp(1.75rem,3.4vw,2.375rem);letter-spacing:-.035em;line-height:1.2}
+.project .tag{margin-top:14px;font-size:1.0625rem;max-width:36em}
+.project .headline{margin-top:14px;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.6;max-width:40em}
+.project .headline b{color:var(--blue);font-weight:700}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:500;color:var(--sub);background:var(--tint);border:1px solid var(--line);padding:4px 10px;border-radius:999px;margin-top:14px}
+.ai-badge::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin-top:36px}
 .facts.facts-3{grid-template-columns:repeat(3,1fr)}
-.facts div{border-top:3px solid var(--blue);padding-top:12px}
-.facts dt{font-size:.85rem;color:var(--sub)}
-.facts dd{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.35;margin-top:2px;color:var(--blue)}
-.facts dd small{display:block;font-size:.85rem;font-weight:400;color:var(--sub);letter-spacing:0}
-.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;margin-top:44px}
-.cols h4{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.facts div{border-top:1px solid var(--line);padding-top:14px}
+.facts dt{font-size:.8125rem;color:var(--sub)}
+.facts dd{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.4;margin-top:2px;color:var(--ink)}
+.facts dd small{display:block;font-size:.8125rem;font-weight:400;color:var(--sub);letter-spacing:0;margin-top:2px}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;margin-top:48px}
+.cols h4{font-size:1rem;font-weight:700;margin-bottom:8px}
 .cols h4:not(:first-child){margin-top:28px}
 .dots{list-style:none}
-.dots li{padding:9px 0 9px 20px;border-bottom:1px solid var(--line);position:relative;font-size:.97rem;line-height:1.6}
-.dots li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;background:var(--blue)}
-.stack{font-size:.9rem;color:var(--sub);line-height:1.75;margin-top:22px}
+.dots li{padding:6px 0 6px 16px;position:relative;font-size:.9375rem;line-height:1.65}
+.dots li::before{content:"";position:absolute;left:1px;top:1.1em;width:5px;height:5px;border-radius:50%;background:#c3c8d1}
+.stack{font-size:.8125rem;color:var(--sub);line-height:1.75;margin-top:22px}
 
-.fig{background:var(--tint);border-radius:16px;padding:24px}
-.fig + .fig{margin-top:18px}
-.fig p.cap{font-size:.92rem;font-weight:600;margin-bottom:14px}
+.fig{background:var(--tint);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.sec.tinted .fig{background:#fff}
+.fig + .fig{margin-top:16px}
+.fig p.cap{font-size:.875rem;font-weight:600;margin-bottom:14px;color:var(--ink)}
 .fig img{display:block;width:100%;border-radius:8px;background:#fff}
 .fig img + img{margin-top:10px}
-.bar{height:36px;border-radius:7px;background:#c4c9ee;color:var(--ink);display:flex;align-items:center;padding:0 12px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.bar{height:34px;border-radius:6px;background:#e3e6ec;color:var(--ink);display:flex;align-items:center;padding:0 12px;font-size:.8125rem;font-weight:600;white-space:nowrap}
 .bar + .bar{margin-top:8px}
 .bar.before{width:100%}
 .bar.after{background:var(--blue);color:#fff;width:51.2%}
-.fig .note{font-size:.85rem;color:var(--sub);margin-top:12px;line-height:1.6}
+.fig .note{font-size:.8125rem;color:var(--sub);margin-top:12px;line-height:1.6}
 .pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
-.pipe .node{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;min-height:96px}
-.pipe .node b{display:block;font-size:1rem;color:var(--blue);margin-bottom:6px;letter-spacing:-.01em;font-weight:700}
-.pipe .node span{font-size:.88rem;line-height:1.5;color:var(--ink)}
-.pipe .seam{align-self:center;background:var(--yellow);color:var(--ink);font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;letter-spacing:-.01em}
+.pipe .node{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;min-height:92px}
+.pipe .node b{display:block;font-size:.9375rem;color:var(--ink);margin-bottom:4px;font-weight:700}
+.pipe .node span{font-size:.8125rem;line-height:1.5;color:var(--sub)}
+.pipe .seam{align-self:center;background:var(--blue-soft);color:var(--blue);font-size:.6875rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .guards{list-style:none;margin-top:14px}
 .guards.flush{margin-top:0}
-.guards li{font-size:.88rem;padding:8px 0;border-top:1px solid #cfd4f3;line-height:1.5}
-.guards li b{color:var(--blue)}
+.guards li{font-size:.8125rem;padding:8px 0;border-top:1px solid var(--line);line-height:1.55}
+.guards li b{color:var(--ink)}
 
 /* troubleshooting */
 .ts{margin-top:48px}
-.ts h4{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+.ts h4{font-size:1rem;font-weight:700;margin-bottom:10px}
 details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:3px solid var(--blue)}
-summary{list-style:none;cursor:pointer;padding:18px 44px 18px 0;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:.98rem;line-height:1.5}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 40px 16px 0;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:.9375rem;line-height:1.55}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:1.6rem;color:var(--blue);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-summary .s{font-weight:700}
-/* summary .c span 스타일은 .deck .cause span,summary .c span 통합 규칙으로 이동 */
+summary::after{content:"+";position:absolute;right:6px;top:11px;font-size:1.375rem;font-weight:300;color:var(--mute);transition:transform .2s,color .15s}
+details[open] summary::after{transform:rotate(45deg);color:var(--blue)}
+summary .s{font-weight:600;color:var(--ink)}
+summary .c{color:var(--sub);font-size:.875rem;line-height:1.6}
 summary:hover .s{color:var(--blue)}
-.ts-body{padding:2px 44px 26px 0;max-width:46em;font-size:.95rem}
+.ts-body{padding:2px 40px 24px 0;max-width:46em;font-size:.9375rem}
 .ts-body p + p{margin-top:10px}
-.ts-body .scope{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--sub)}
-.ts-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 44px 8px 0;font-size:.82rem;color:var(--sub)}
+.ts-body .scope{margin-top:12px;font-size:.8125rem;color:var(--sub)}
+.ts-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 40px 8px 0;font-size:.75rem;color:var(--mute)}
 
-/* shipped apps */
-.apps{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
-.apps article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px}
-.apps h3{font-size:1.8rem;letter-spacing:-.03em;line-height:1.25}
-.apps .when{font-size:.9rem;color:var(--blue);font-weight:600;margin-top:4px}
-.apps .desc{margin-top:14px;font-size:.98rem}
-.apps .dots{margin-top:14px}
-.apps .links{margin-top:22px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:40px}
-.products article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
-.products h3{font-size:1.55rem;letter-spacing:-.03em;line-height:1.25}
-.products .when{font-size:.88rem;color:var(--blue);font-weight:600;margin-top:5px}
-.products .desc{margin-top:14px;font-size:.95rem}
-.products .dots{margin-top:14px}
+/* shipped apps · products */
+.apps,.products{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.apps article,.products article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;min-width:0}
+.app-head{display:flex;align-items:center;gap:14px}
+.app-head > div{min-width:0}
+.app-icon{width:56px;height:56px;border-radius:13px;flex:none;display:block;border:1px solid rgba(22,24,29,.08);object-fit:cover}
+.apps h3,.products h3{font-size:1.375rem;letter-spacing:-.03em;line-height:1.3}
+.apps .when,.products .when{font-size:.8125rem;color:var(--sub);font-weight:500;margin-top:2px}
+.apps .desc,.products .desc{margin-top:16px;font-size:.9375rem}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.apps .dots,.products .dots{margin-top:12px}
+.apps .ts{margin-top:28px}
+.apps .links{margin-top:auto;padding-top:22px}
 .products .stack{margin-top:auto;padding-top:20px}
-.products .links{margin-top:18px}
+.products .links{margin-top:16px}
 
 /* ai section */
-.ai-sub{margin-top:56px;font-size:1.2rem;letter-spacing:-.02em;font-weight:700}
+.ai-sub{margin-top:64px;font-size:1.125rem;letter-spacing:-.02em;font-weight:700}
 .ai-sub + .tbl{margin-top:16px}
-.ai-sub + .ai-dots{margin-top:14px}
+.ai-sub + .ai-dots{margin-top:12px}
 .ai-dots li b{color:var(--ink);display:inline}
 
 /* ai table */
-.tbl{width:100%;border-collapse:collapse;margin-top:36px;font-size:.96rem}
-.tbl th{text-align:left;font-size:.85rem;font-weight:500;color:var(--sub);padding:0 20px 10px 0;border-bottom:3px solid var(--blue)}
-.tbl td{padding:16px 20px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;width:50%}
-.tbl td:first-child{font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin-top:36px;font-size:.9375rem}
+.tbl th{text-align:left;font-size:.75rem;font-weight:500;color:var(--mute);padding:0 20px 10px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:15px 20px 15px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;width:50%;color:var(--sub)}
+.tbl td:first-child{font-weight:600;color:var(--ink)}
 
 /* cv */
 .cv{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
-.cv div{border-top:3px solid var(--blue);padding-top:12px}
-.cv dt{font-size:.85rem;color:var(--sub)}
-.cv dd{font-weight:700;line-height:1.45;margin-top:2px}
-.cv dd small{display:block;font-weight:400;color:var(--sub);font-size:.9rem}
+.cv div{border-top:1px solid #dcdfe5;padding-top:14px}
+.cv dt{font-size:.8125rem;color:var(--sub)}
+.cv dd{font-weight:700;line-height:1.45;margin-top:4px;color:var(--ink)}
+.cv dd small{display:block;font-weight:400;color:var(--sub);font-size:.8125rem;margin-top:2px}
 .cv dd.cv-second{margin-top:14px}
 
 /* contact */
-.contact{background:#fff;color:var(--ink);border-top:1px solid var(--line);padding:96px 0 80px}
-.contact h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.035em;line-height:1.2;max-width:16em}
-.contact .mail{display:inline-block;margin-top:28px;font-size:1.35rem;font-weight:700;color:var(--ink);background:var(--yellow);padding:4px 12px;border-radius:6px;text-decoration:none}
+.contact{background:#fff;color:var(--body);border-top:1px solid var(--line);padding:112px 0 96px}
+.contact h2{font-size:clamp(1.625rem,3.2vw,2.375rem);letter-spacing:-.035em;line-height:1.3;max-width:17em}
+.contact .mail{display:inline-block;margin-top:28px;font-size:1.25rem;font-weight:600;color:var(--blue);text-decoration:underline;text-decoration-color:rgba(47,95,208,.3);text-underline-offset:5px;text-decoration-thickness:1px}
+.contact .mail:hover{text-decoration-color:var(--blue)}
 
 /* nav active (scrollspy) */
-.nav a.is-active{opacity:1;color:var(--blue)}
-.nav a.is-active::after{content:"";display:block;height:3px;background:var(--blue);margin-top:4px;border-radius:2px}
-.nav a.is-active:hover{text-decoration:none}
+.nav a.is-active{color:var(--ink);font-weight:600}
 
-/* scroll reveal (글로벌 — 데크 내부의 .deck .reveal 과 충돌 피하려고 v-reveal로 네임스페이스 분리) */
-.v-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+/* scroll reveal */
+.v-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
 .v-reveal.is-visible{opacity:1;transform:none}
 
 /* 모바일 네비 토글 */
 .nav-toggle{display:none;background:none;border:0;padding:8px;cursor:pointer;font:inherit}
-.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:transform .25s,opacity .25s}
-.nav[data-open="true"] .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle span{display:block;width:20px;height:1.5px;background:var(--ink);margin:5px 0;transition:transform .25s,opacity .25s}
+.nav[data-open="true"] .nav-toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .nav[data-open="true"] .nav-toggle span:nth-child(2){opacity:0}
-.nav[data-open="true"] .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav[data-open="true"] .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
 @media (max-width:1024px){
   .hero .wrap{gap:40px}
@@ -205,31 +204,34 @@ summary:hover .s{color:var(--blue)}
   .facts{gap:0 20px}
 }
 @media (max-width:860px){
-  body{font-size:16px}
-  .hero{padding:48px 0 72px}
-  .hero .wrap,.cols,.apps,.products,.cv{grid-template-columns:1fr;gap:32px}
+  .hero{padding:56px 0 72px}
+  .hero .wrap,.cols,.apps,.products,.cv{grid-template-columns:1fr;gap:28px}
   .facts{grid-template-columns:repeat(2,1fr);gap:20px}
   .facts.facts-3{grid-template-columns:repeat(2,1fr)}
-  .sec{padding:64px 0}
+  .sec{padding:72px 0}
+  .project + .project{margin-top:64px;padding-top:56px}
   summary{grid-template-columns:1fr;gap:4px}
   .ts-head{display:none}
   .tbl td{display:block;width:100%;padding-right:0}
   .tbl td:first-child{border-bottom:0;padding-bottom:0}
   .tbl thead{display:none}
   .pipe{grid-template-columns:1fr;justify-items:start}
+  .pipe .node{width:100%;min-height:0}
   .deck{min-height:0}
   .nav-toggle{display:block}
-  .nav ul{position:absolute;top:58px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 0;max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:.95rem}
-  .nav[data-open="true"] ul{max-height:380px}
+  .nav ul{position:absolute;top:56px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 0;max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:.9375rem;visibility:hidden}
+  .nav[data-open="true"] ul{max-height:380px;visibility:visible}
   .nav ul li{padding:0 28px}
   .nav ul li a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
   .nav ul li:last-child a{border-bottom:0}
 }
 @media (max-width:520px){
   .wrap{padding:0 20px}
+  .nav ul li{padding:0 20px}
   .facts,.facts.facts-3{grid-template-columns:1fr;gap:14px}
-  .project h3{font-size:2rem}
-  .apps article{padding:24px}
+  .apps article,.products article{padding:22px}
+  .deck{padding:22px 20px 20px}
+  .fig{padding:18px}
   .contact{padding:72px 0 64px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -263,7 +265,7 @@ summary:hover .s{color:var(--blue)}
     <div>
       <h1>테스트가 통과해도, 화면을 직접 띄워 봅니다.</h1>
       <p class="meta">박미현 · 3년 차 프론트엔드 개발자 · React Native/React · 핀게이트 재직 중</p>
-      <p class="lede">앱과 관리자 웹을 만들고 스토어 출시·운영까지 맡습니다. 문제가 보인 화면에서 멈추지 않고 서버 쿼리와 빌드 설정까지 내려가 원인을 고칩니다.</p>
+      <p class="lede">앱과 고객사 웹을 만들고 스토어 출시·운영까지 맡습니다. 문제가 보인 화면에서 멈추지 않고 서버 쿼리와 빌드 설정까지 내려가 원인을 고칩니다.</p>
       <div class="links">
         <a class="btn solid" href="#work">프로젝트 보기</a>
         <a class="btn" href="resume.pdf" download>이력서 받기</a>
@@ -342,20 +344,6 @@ summary:hover .s{color:var(--blue)}
         <h4>문제 해결 기록</h4>
         <div class="ts-head"><span>증상</span><span>진짜 원인</span></div>
         <details>
-          <summary><span class="s">뒤로가기가 홈이 아니라 방금 본 화면으로 돌아감</span><span class="c"><span>일회성 이동 호출이 자리마다 흩어져 같은 화면이 스택에 반복 쌓이는 패턴</span></span></summary>
-          <div class="ts-body">
-            <p>개별 버그로 고치지 않고 이동을 '내려가기 / 올라가기 / 갈아타기 / 돌아가기' 네 유형으로 정의한 뒤 공용 함수로 통일했습니다. 각 호출부는 의도만 선언하고, 스택 조작 규칙은 한 곳에서만 책임집니다.</p>
-            <p class="scope">같은 패턴: 상세·모달·탭 전환 등 네비게이션 결정이 반복되는 모든 자리.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="s">특정 플랫폼의 빌드만 상한 시간에 걸려 중단</span><span class="c"><span>빌드 본체는 끝났는데 후속 캐시 단계가 거대한 산출물을 압축·업로드하며 시간을 다 쓰는 패턴</span></span></summary>
-          <div class="ts-body">
-            <p>후속 단계의 입출력 범위를 좁혀 '필요한 것만' 처리하도록 바꾸고, 시간 초과는 '실패'와 구분해 보고하도록 지표를 분리했습니다. 왜 끊겼는지가 로그만 보고도 1분 안에 판단됩니다.</p>
-            <p class="scope">같은 패턴: 캐시·배포·업로드가 포함된 긴 꼬리 작업 전반.</p>
-          </div>
-        </details>
-        <details>
           <summary><span class="s">알려진 차이가 쌓여 자동 게이트가 매번 빨간불</span><span class="c"><span>'실패'와 '예상된 실패'를 구분하는 신호가 없어 건너뛰기가 습관이 되는 패턴</span></span></summary>
           <div class="ts-body">
             <p>알려진 차이를 '실패 예상'으로 분리해 사유를 달고, 구현이 맞춰지면 러너가 '예상과 다름'을 알리게 했습니다. 시간 초과까지 통과로 보던 지점도 '통과'와 '판정 불능'을 구분해 신호 왜곡을 걷어 냈습니다.</p>
@@ -369,8 +357,8 @@ summary:hover .s{color:var(--blue)}
     <article class="project v-reveal">
       <h3>모꼬지</h3>
       <div><span class="ai-badge">Claude Code 기반 워크플로로 개발</span></div>
-      <p class="tag">기업과 단체의 MT, 워크숍, 연수 운영을 참가자 앱과 관리자 웹으로 통합한 B2B 서비스입니다. 참가자 앱 1.0 을 스토어에 출시했습니다.</p>
-      <p class="headline"><b>관리자 웹 초기 로드 -49%, 참가자 핵심 흐름 6개 E2E 자동화</b></p>
+      <p class="tag">기업과 단체의 MT, 워크숍, 연수 운영을 참가자 앱과 고객사 웹으로 통합한 B2B 서비스입니다. 참가자 앱 1.0 을 스토어에 출시했습니다.</p>
+      <p class="headline"><b>고객사 웹 초기 로드 -49%, 참가자 핵심 흐름 6개 E2E 자동화</b></p>
       <dl class="facts">
         <div><dt>기간</dt><dd>2026.06 ~<small>진행 중</small></dd></div>
         <div><dt>담당</dt><dd>앱, 웹, 백엔드<small>프론트 전반과 담당 기능의 API, 쿼리</small></dd></div>
@@ -391,14 +379,14 @@ summary:hover .s{color:var(--blue)}
             <li>참가자 앱 전 화면을 개발하고 1.0 을 스토어에 출시 (홈, 옵션 일정, 행사 초대, 약관 등)</li>
             <li>디자인 시스템 구축: 웹 43개·앱 27개 컴포넌트, Storybook 문서화, 외부 아이콘 라이브러리를 자체 아이콘으로 교체</li>
             <li>일정 로드맵 기능 개발 (웹 타임라인·A4 인쇄, 앱 화면)</li>
-            <li>관리자 웹 21개 화면의 간격을 공용 토큰으로 통일하고, 값을 직접 쓰면 CI가 자동 차단</li>
+            <li>고객사 웹 21개 화면의 간격을 공용 토큰으로 통일하고, 값을 직접 쓰면 CI가 자동 차단</li>
             <li>참가자가 가장 많이 걷는 6가지 흐름을 모바일 E2E 자동화로 묶어 매 배포 전 자동 검증</li>
           </ul>
           <p class="stack">React Native · Expo · React 19 · Vite · TanStack Router·Query · Zustand · Tailwind</p>
         </div>
         <div>
           <div class="fig">
-            <p class="cap">관리자 웹 초기 로드 번들</p>
+            <p class="cap">고객사 웹 초기 로드 번들</p>
             <div class="bar before" aria-label="초기 로드 539 킬로바이트">539 kB</div>
             <div class="bar after" aria-label="개선 후 276 킬로바이트, 약 51% 수준">276 kB</div>
             <p class="note">라우트별로 코드를 쪼개고, 라우트 파일에 섞여 있던 화면들을 분리해 실제로 갈라질 수 있는 구조로 먼저 바꿨습니다.</p>
@@ -507,9 +495,13 @@ summary:hover .s{color:var(--blue)}
       </article>
 
       <article class="v-reveal">
-        <h3>딱, 가계부</h3>
-        <p class="when">1인 개발로 Google Play 정식 출시 · 현재 운영 중(1.1.4)</p>
+        <div class="app-head">
+          <img class="app-icon" src="img/apps/ddak.png" alt="딱,가계부 앱 아이콘" width="56" height="56">
+          <div><h3>딱, 가계부</h3>
+        <p class="when">1인 개발로 Google Play 정식 출시 · 현재 운영 중(1.1.4)</p></div>
+        </div>
         <p class="desc">기획, 디자인, 개발, 배포를 혼자 한 가계부 앱입니다.</p>
+        <div class="shots"><img src="img/apps/simple-money-log-1.jpg" alt="딱,가계부 스토어 소개 화면 1" width="480" height="853" loading="lazy"><img src="img/apps/simple-money-log-2.jpg" alt="딱,가계부 스토어 소개 화면 2" width="480" height="853" loading="lazy"><img src="img/apps/simple-money-log-3.jpg" alt="딱,가계부 스토어 소개 화면 3" width="480" height="853" loading="lazy"></div>
         <ul class="dots">
           <li>데이터 저장소를 SQLite → Supabase → Firebase(2026.06)로 전환하며 1인 개발로 전체 생애주기 경험</li>
           <li>초대 코드와 그룹을 한꺼번에 조회하거나 두 명인 그룹에 끼어들 수 있던 Firestore 보안 규칙의 구멍을 직접 찾아 고치고, 에뮬레이터 시험 12개와 실기기 확인 후 배포 (2026.12)</li>
@@ -548,9 +540,13 @@ summary:hover .s{color:var(--blue)}
     <p class="intro">직접 기획해 만든 앱과 웹, 공용 패키지입니다. 앱 상태는 Google Play 출시와 출시 준비 중을 구분해 적었습니다.</p>
     <div class="products">
       <article class="v-reveal">
-        <h3>Linkting</h3>
-        <p class="when">Google Play 출시(Android 0.1.1) · 웹 운영</p>
+        <div class="app-head">
+          <img class="app-icon" src="img/apps/linkting.png" alt="Linkting 앱 아이콘" width="56" height="56">
+          <div><h3>Linkting</h3>
+        <p class="when">Google Play 출시(Android 0.1.1) · 웹 운영</p></div>
+        </div>
         <p class="desc">격자 조각을 회전해 모든 칸을 하나의 길로 연결하는 일일 논리 퍼즐입니다. 웹과 Android가 같은 퍼즐 경험을 공유하면서 플랫폼 기능만 분리했습니다.</p>
+        <div class="shots"><img src="img/apps/linkting-1.jpg" alt="Linkting 스토어 소개 화면 1" width="480" height="853" loading="lazy"><img src="img/apps/linkting-2.jpg" alt="Linkting 스토어 소개 화면 2" width="480" height="853" loading="lazy"><img src="img/apps/linkting-3.jpg" alt="Linkting 스토어 소개 화면 3" width="480" height="853" loading="lazy"></div>
         <ul class="dots">
           <li>Expo Router와 React Native Web으로 공통 UI·퍼즐 로직 구성</li>
           <li>입문 5단계, 일일 무료 퍼즐, 보상형 연습 문제와 로컬 기록 설계</li>
@@ -565,9 +561,13 @@ summary:hover .s{color:var(--blue)}
       </article>
 
       <article class="v-reveal">
-        <h3>살뜰</h3>
-        <p class="when">Google Play 출시(1.0.3) · 1인 개발</p>
+        <div class="app-head">
+          <img class="app-icon" src="img/apps/pillting.png" alt="살뜰 앱 아이콘" width="56" height="56">
+          <div><h3>살뜰</h3>
+        <p class="when">Google Play 출시(1.0.3) · 1인 개발</p></div>
+        </div>
         <p class="desc">식물 물주기, 청소, 필터 교체처럼 반복해서 챙기는 일을 주기와 알림으로 관리하는 생활 루틴 앱입니다.</p>
+        <div class="shots"><img src="img/apps/pill-reminder-1.jpg" alt="살뜰 스토어 소개 화면 1" width="480" height="853" loading="lazy"><img src="img/apps/pill-reminder-2.jpg" alt="살뜰 스토어 소개 화면 2" width="480" height="853" loading="lazy"><img src="img/apps/pill-reminder-3.jpg" alt="살뜰 스토어 소개 화면 3" width="480" height="853" loading="lazy"></div>
         <ul class="dots">
           <li>"마지막 완료일 + 주기"로 다음 알림을 계산하고, 홈·미루기·알림 예약이 같은 함수를 사용</li>
           <li>정확한 알람 권한이 꺼졌다 켜질 때 예약 알림을 복원하는 Kotlin 로컬 Expo 모듈 작성</li>
@@ -580,8 +580,11 @@ summary:hover .s{color:var(--blue)}
       </article>
 
       <article class="v-reveal">
-        <h3>Game Tools</h3>
-        <p class="when">웹 운영 · 쿠폰은 확인 후 반영</p>
+        <div class="app-head">
+          <img class="app-icon" src="img/apps/gameting.png" alt="Game Tools 앱 아이콘" width="56" height="56">
+          <div><h3>Game Tools</h3>
+        <p class="when">웹 운영 · 쿠폰은 확인 후 반영</p></div>
+        </div>
         <p class="desc">신작 모바일 게임의 뽑기 확률과 공식 쿠폰을 한곳에서 확인하는 팬 메이드 도구입니다. 출처가 검증된 정보만 운영 데이터로 반영합니다.</p>
         <ul class="dots">
           <li>독립 시행 확률과 목표 확률별 필요 횟수·비용을 브라우저에서 계산</li>
@@ -597,8 +600,11 @@ summary:hover .s{color:var(--blue)}
       </article>
 
       <article class="v-reveal">
-        <h3>물때맛집</h3>
-        <p class="when">출시 준비 중</p>
+        <div class="app-head">
+          <img class="app-icon" src="img/apps/tidepick.png" alt="물때맛집 앱 아이콘" width="56" height="56">
+          <div><h3>물때맛집</h3>
+        <p class="when">출시 준비 중</p></div>
+        </div>
         <p class="desc">바다낚시 조과를 그 시각의 물때·날씨와 함께 남기고 돌아보는 기록 앱입니다.</p>
         <ul class="dots">
           <li>Expo 앱, Cloudflare Workers·D1 서버, 운영자 대시보드와 사용자 웹(Vue 3)을 한 저장소에서 개발</li>
