@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>박미현 | 프론트엔드 개발자</title>
-<meta name="description" content="박미현 프론트엔드 개발자 포트폴리오. React Native 앱과 React 웹을 만들고, 스토어 출시와 운영까지 책임집니다. 서버 쿼리와 빌드 설정까지 내려가 원인을 고칩니다.">
+<meta name="description" content="박미현 프론트엔드 개발자 포트폴리오. React Native 앱과 React 웹을 만들고, 스토어 출시와 운영까지 책임집니다. 문제가 생기면 원인부터 확인합니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="박미현 | 프론트엔드 개발자">
-<meta property="og:description" content="React Native 앱과 React 웹을 만들고, 스토어 출시와 운영까지 책임집니다. 서버 쿼리와 빌드 설정까지 내려가 원인을 고칩니다.">
+<meta property="og:description" content="React Native 앱과 React 웹을 만들고, 스토어 출시와 운영까지 책임집니다. 문제가 생기면 원인부터 확인합니다.">
 <meta property="og:url" content="https://bangmim.github.io/my-frontend-portfolio/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="박미현 | 프론트엔드 개발자">
@@ -265,7 +265,7 @@ summary:hover .s{color:var(--blue)}
     <div>
       <h1>테스트가 통과해도, 화면을 직접 띄워 봅니다.</h1>
       <p class="meta">박미현 · 3년 차 프론트엔드 개발자 · React Native/React · 핀게이트 재직 중</p>
-      <p class="lede">앱과 고객사 웹을 만들고 스토어 출시·운영까지 맡습니다. 문제가 보인 화면에서 멈추지 않고 서버 쿼리와 빌드 설정까지 내려가 원인을 고칩니다.</p>
+      <p class="lede">앱과 고객사 웹을 만들고 스토어 출시·운영까지 맡습니다. 문제가 생기면 원인부터 확인하고, 막히면 방법을 고집하지 않고 마무리합니다.</p>
       <div class="links">
         <a class="btn solid" href="#work">프로젝트 보기</a>
         <a class="btn" href="resume.pdf" download>이력서 받기</a>
@@ -346,8 +346,7 @@ summary:hover .s{color:var(--blue)}
         <details>
           <summary><span class="s">알려진 차이가 쌓여 자동 게이트가 매번 빨간불</span><span class="c"><span>'실패'와 '예상된 실패'를 구분하는 신호가 없어 건너뛰기가 습관이 되는 패턴</span></span></summary>
           <div class="ts-body">
-            <p>알려진 차이를 '실패 예상'으로 분리해 사유를 달고, 구현이 맞춰지면 러너가 '예상과 다름'을 알리게 했습니다. 시간 초과까지 통과로 보던 지점도 '통과'와 '판정 불능'을 구분해 신호 왜곡을 걷어 냈습니다.</p>
-            <p class="scope">같은 패턴: 테스트·린트·타입 등 '알려진 실패'가 반복적으로 쌓이는 모든 자동 게이트.</p>
+            <p>알려진 차이를 '실패 예상'으로 분리해 사유를 달고, 구현이 맞춰지면 러너가 '예상과 다름'을 알리게 했습니다. 시간 초과까지 통과로 보던 지점도 '통과'와 '판정 불능'으로 나눴습니다.</p>
           </div>
         </details>
       </div>
@@ -361,7 +360,7 @@ summary:hover .s{color:var(--blue)}
       <p class="headline"><b>고객사 웹 초기 로드 -49%, 참가자 핵심 흐름 6개 E2E 자동화</b></p>
       <dl class="facts">
         <div><dt>기간</dt><dd>2026.06 ~<small>진행 중</small></dd></div>
-        <div><dt>담당</dt><dd>앱, 웹, 백엔드<small>프론트 전반과 담당 기능의 API, 쿼리</small></dd></div>
+        <div><dt>담당</dt><dd>앱, 웹<small>프론트엔드 개발, 일부 백엔드 수정</small></dd></div>
         <div><dt>초기 로드</dt><dd>539 → 276kB<small>-49%, 라우트 단위 코드 스플리팅</small></dd></div>
         <div><dt>E2E 자동화</dt><dd>핵심 흐름 6개<small>배포 전 자동 회귀 검증</small></dd></div>
       </dl>
@@ -401,21 +400,12 @@ summary:hover .s{color:var(--blue)}
           <summary><span class="s">외부 서비스의 오류를 잘못 분류해 정상 리소스를 삭제</span><span class="c"><span>'재시도'와 '영구 삭제' 두 갈래로만 나눈 오류 처리에, 서버 설정 오류가 삭제 쪽에 들어가 있는 패턴</span></span></summary>
           <div class="ts-body">
             <p>오류를 '사용자 조치 / 서버 조치 / 임시 장애' 세 범주로 세분화하고, 리소스 삭제는 '사용자 조치가 확실할 때'로만 좁혔습니다. 설정 오류 하나가 사용자 데이터를 훼손하는 경로를 구조적으로 차단합니다.</p>
-            <p class="scope">같은 패턴: 외부 API 오류 코드로 클라이언트 상태를 삭제·변형하는 모든 지점.</p>
           </div>
         </details>
         <details>
           <summary><span class="s">유닛 테스트는 통과하는데 실제 브라우저에서만 흰 화면</span><span class="c"><span>jsdom 같은 가상 환경과 실 브라우저의 모듈 로딩·CSS·플랫폼 조건부 코드가 달라, 테스트에선 안 재현되는 참조 끊김이 운영에서만 터지는 패턴</span></span></summary>
           <div class="ts-body">
-            <p>실측 환경(실 브라우저·실 기기)을 최종 게이트로 두고, 그 결과를 팀 검증 절차의 공식 단계로 승격했습니다. '테스트가 통과했는가'와 '사용자가 볼 수 있는가'를 분리해 다룹니다.</p>
-            <p class="scope">같은 패턴: 번들 분리·동적 import·플랫폼 조건부 렌더 등 '실행 시 결정'이 끼어드는 모든 변경.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="s">비로그인 접근이 필요한 엔드포인트가 식별자 추측 공격에 노출</span><span class="c"><span>인증 없는 응답이 평문 식별자를 그대로 받아 조회하는 패턴</span></span></summary>
-          <div class="ts-body">
-            <p>식별자를 서명된 불가추측 토큰으로 교체해 서버가 검증된 값으로만 조회하도록 하고, 응답 DTO를 조회용으로 분리해 민감 정보를 마스킹했습니다. 인증 예외는 해당 엔드포인트에만 한정해 보안 정책의 강도를 유지했습니다.</p>
-            <p class="scope">같은 패턴: 공유 링크·초대장·일회성 토큰 등 비로그인 접근이 필요한 모든 흐름.</p>
+            <p>실제 브라우저·실기기 확인을 마지막 단계로 두고, 이 확인을 팀 검증 절차에 넣었습니다.</p>
           </div>
         </details>
       </div>
@@ -425,7 +415,7 @@ summary:hover .s{color:var(--blue)}
     <article class="project v-reveal">
       <h3>약매니저</h3>
       <p class="tag">약국과 의료기관이 의약품 계수, 주문, 재고 관리와 커뮤니티를 한 번에 쓰는 업무 앱입니다. 프론트엔드 개발과 유지보수를 맡았습니다.</p>
-      <p class="headline"><b>리뉴얼 직후 비정상 종료율 하락, 실시간 채팅 메시지 유실 0건으로 안정화</b></p>
+      <p class="headline"><b>리뉴얼 직후 비정상 종료율 하락, 실시간 채팅 메시지 유실 문제 해결</b></p>
       <dl class="facts facts-3">
         <div><dt>기간</dt><dd>2023.10 ~ 2026.03<small>약 2년 6개월</small></dd></div>
         <div><dt>담당</dt><dd>앱, 사내 CMS<small>개발, 유지보수, 릴리즈 대응</small></dd></div>
@@ -468,7 +458,7 @@ summary:hover .s{color:var(--blue)}
           <li>버전 관리와 배포 프로세스를 처음부터 수립하고 기술 의사결정과 코드 리뷰 담당</li>
           <li>흩어져 있던 모달·인증·포인트 상태를 하나의 전역 흐름으로 묶어 화면 전환이 꼬이지 않게 함</li>
           <li>Google, Kakao, Naver, Apple 소셜 로그인을 하나의 공용 인증 흐름으로 통합</li>
-          <li>리액트 네이티브가 처음인 동료를 매주 짧은 1:1로 지원해 팀 속도와 코드 품질을 맞춤</li>
+          <li>React Native 가 처음인 동료를 위한 기술 가이드 작성</li>
         </ul>
         <div class="ts">
           <h4>문제 해결 기록</h4>
@@ -477,14 +467,12 @@ summary:hover .s{color:var(--blue)}
             <summary><span class="s">다단계 플로우 중 종료 후 재진입하면 처음으로 돌아감</span><span class="c"><span>진행 상태를 메모리에만 두면 종료 시 복원할 근거가 사라지는 패턴</span></span></summary>
             <div class="ts-body">
               <p>단계마다 복원 지점을 영구 저장소에 남기고, 재진입 시 저장된 지점부터 이어 가도록 분기를 넣었습니다. 완료 후에는 명시적으로 정리해 다음 사용자에게 영향이 가지 않게 했습니다.</p>
-              <p class="scope">같은 패턴: 결제, 가입, 튜토리얼 등 다단계 플로우 전반.</p>
             </div>
           </details>
           <details>
             <summary><span class="s">여러 화면에서 뜨는 모달이 서로 밀어내거나 사라짐</span><span class="c"><span>상태를 각 화면 로컬에 두면 교차 전환 시 충돌하는 패턴</span></span></summary>
             <div class="ts-body">
               <p>전역 큐 하나로 묶어 열기·닫기·우선순위를 중앙에서 처리했습니다. 호출부는 종류와 데이터만 넘기고, 레이아웃·접근성은 공용 컴포넌트가 책임집니다.</p>
-              <p class="scope">같은 패턴: 토스트·바텀시트·다이얼로그 등 '겹칠 수 있는 UI 요소' 전반.</p>
             </div>
           </details>
         </div>
@@ -515,14 +503,12 @@ summary:hover .s{color:var(--blue)}
             <summary><span class="s">로컬에만 저장된 데이터가 기기와 함께 사라짐</span><span class="c"><span>디바이스 수명과 데이터 수명이 1:1로 묶이는 패턴</span></span></summary>
             <div class="ts-body">
               <p>사용자 식별자를 기준으로 원격 저장소로 옮겼습니다. 이 과정에서 1인 개발로도 서버·인증·배포까지 책임지는 흐름을 처음 끝까지 경험했습니다.</p>
-              <p class="scope">같은 패턴: 로컬 캐시·오프라인 저장소에만 의존하는 모든 소규모 서비스.</p>
             </div>
           </details>
           <details>
             <summary><span class="s">트래픽이 적어 서버가 주기적으로 멈추고 수동 복구가 필요</span><span class="c"><span>유지 자동화는 임시 처방이고 운영 부담의 근본 원인은 그대로 남는 패턴</span></span></summary>
             <div class="ts-body">
-              <p>단순화를 넘어 백엔드 자체를 '자동화가 필요 없는 선택지'로 교체했습니다. 기존 사용자는 로그인 화면에 '비밀번호 재설정' 모달과 '구글 계정 연결' 버튼을 함께 노출해, 재가입 없이도 자연스럽게 이전되도록 했습니다.</p>
-              <p class="scope">같은 패턴: 저가·무료 플랜의 활성 조건이 운영 부담이 되는 모든 리소스 선택.</p>
+              <p>멈추지 않게 하는 자동화를 더하는 대신, 멈출 걱정이 없는 Firebase 로 저장소를 옮겼습니다. 기존 사용자는 로그인 화면에 '비밀번호 재설정' 모달과 '구글 계정 연결' 버튼을 함께 노출해, 재가입 없이도 자연스럽게 이전되도록 했습니다.</p>
             </div>
           </details>
         </div>
@@ -636,21 +622,18 @@ summary:hover .s{color:var(--blue)}
 <section class="sec" id="ai">
   <div class="wrap">
     <h2>AI와 일하는 방식</h2>
-    <p class="intro">핀게이트에서 맡은 <b>모꼬지</b>와 <b>보험 아카이브</b>는 Claude Code 기반 워크플로에서 작업했습니다. 속도보다 중요했던 건 AI가 틀리는 지점을 알고 그 앞에 게이트를 세우는 일이었습니다. 디자인 QA 스킬부터 팀 공용 파이프라인·MCP 서버까지, 반복되는 작업을 절차로 굳혀 왔습니다.</p>
+    <p class="intro">핀게이트에서 맡은 <b>모꼬지</b>와 <b>보험 아카이브</b>는 Claude Code 기반 워크플로에서 작업했습니다. AI 가 자주 틀리는 지점에는 확인 단계를 두고, 반복되는 작업은 스킬로 정리해 팀과 함께 썼습니다.</p>
 
     <dl class="facts">
       <div><dt>CI 검증 시간</dt><dd>-47%<small>로컬 자동화 스킬 적용 전후 비교 · 측정 상세 면접 시 공유</small></dd></div>
       <div><dt>MR 피드백 턴어라운드</dt><dd>-69%<small>팀 공용 스킬 배포 전후 비교 · 측정 상세 면접 시 공유</small></dd></div>
       <div><dt>자동화 스킬</dt><dd>5종<small>Figma 추출 · 화면 조립 · API 연결 · 테스트 작성</small></dd></div>
-      <div><dt>MCP 서버</dt><dd>2종<small>개발 사이클 관리 · 코드 품질 분석</small></dd></div>
     </dl>
 
     <h3 class="ai-sub">만든 것</h3>
     <ul class="dots ai-dots">
       <li><b>디자인 QA 스킬</b> — Figma 시안을 정본으로 두고 구현과의 차이를 자동 대조. 수정 전에 증거 테이블을 먼저 출력하도록 강제</li>
       <li><b>Figma → 화면 → API 자동화 파이프라인</b> — 기획이 바뀌면 변경 지점을 감지해 화면 조립, API 연결, 테스트 작성까지 이어 실행</li>
-      <li><b>개발 사이클 관리 MCP</b> — 계획·설계·구현·검증·반복 상태를 저장하고 다음 단계 진입 조건을 체크</li>
-      <li><b>코드 품질 분석 MCP</b> — 스펙과 구현 간 격차를 분석해 체크포인트와 회귀 규칙을 자동 관리</li>
       <li><b>검증 하네스</b> — 여러 저장소에 PLAN·작업 규칙·PR 검사·CI 실패 추적을 같은 방식으로 설치하고, 사용자 설정은 업데이트 중에도 보존. <a href="https://github.com/bangmim/codex-harness" target="_blank" rel="noopener">Codex</a> · <a href="https://github.com/bangmim/claude-harness" target="_blank" rel="noopener">Claude</a></li>
     </ul>
 
@@ -684,7 +667,7 @@ summary:hover .s{color:var(--blue)}
 
 <footer class="contact" id="contact">
   <div class="wrap">
-    <h2>앱과 웹, 그 사이의 어긋남까지 함께 볼 사람이 필요하다면 연락 주세요.</h2>
+    <h2>함께 일할 프론트엔드 개발자가 필요하다면 연락 주세요.</h2>
     <a class="mail" href="mailto:akiyun10@gmail.com">akiyun10@gmail.com</a>
     <div class="links">
       <a class="btn solid" href="mailto:akiyun10@gmail.com">이메일 보내기</a>
