@@ -265,7 +265,7 @@ summary:hover .s{color:var(--blue)}
     <div>
       <h1>테스트가 통과해도, 화면을 직접 띄워 봅니다.</h1>
       <p class="meta">박미현 · 3년 차 프론트엔드 개발자 · React Native/React · 핀게이트 재직 중</p>
-      <p class="lede">앱과 관리자 웹을 만들고 스토어 출시·운영까지 맡습니다. 문제가 보인 화면에서 멈추지 않고 서버 쿼리와 빌드 설정까지 내려가 원인을 고칩니다.</p>
+      <p class="lede">앱과 고객사 웹을 만들고 스토어 출시·운영까지 맡습니다. 문제가 보인 화면에서 멈추지 않고 서버 쿼리와 빌드 설정까지 내려가 원인을 고칩니다.</p>
       <div class="links">
         <a class="btn solid" href="#work">프로젝트 보기</a>
         <a class="btn" href="resume.pdf" download>이력서 받기</a>
@@ -344,20 +344,6 @@ summary:hover .s{color:var(--blue)}
         <h4>문제 해결 기록</h4>
         <div class="ts-head"><span>증상</span><span>진짜 원인</span></div>
         <details>
-          <summary><span class="s">뒤로가기가 홈이 아니라 방금 본 화면으로 돌아감</span><span class="c"><span>일회성 이동 호출이 자리마다 흩어져 같은 화면이 스택에 반복 쌓이는 패턴</span></span></summary>
-          <div class="ts-body">
-            <p>개별 버그로 고치지 않고 이동을 '내려가기 / 올라가기 / 갈아타기 / 돌아가기' 네 유형으로 정의한 뒤 공용 함수로 통일했습니다. 각 호출부는 의도만 선언하고, 스택 조작 규칙은 한 곳에서만 책임집니다.</p>
-            <p class="scope">같은 패턴: 상세·모달·탭 전환 등 네비게이션 결정이 반복되는 모든 자리.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="s">특정 플랫폼의 빌드만 상한 시간에 걸려 중단</span><span class="c"><span>빌드 본체는 끝났는데 후속 캐시 단계가 거대한 산출물을 압축·업로드하며 시간을 다 쓰는 패턴</span></span></summary>
-          <div class="ts-body">
-            <p>후속 단계의 입출력 범위를 좁혀 '필요한 것만' 처리하도록 바꾸고, 시간 초과는 '실패'와 구분해 보고하도록 지표를 분리했습니다. 왜 끊겼는지가 로그만 보고도 1분 안에 판단됩니다.</p>
-            <p class="scope">같은 패턴: 캐시·배포·업로드가 포함된 긴 꼬리 작업 전반.</p>
-          </div>
-        </details>
-        <details>
           <summary><span class="s">알려진 차이가 쌓여 자동 게이트가 매번 빨간불</span><span class="c"><span>'실패'와 '예상된 실패'를 구분하는 신호가 없어 건너뛰기가 습관이 되는 패턴</span></span></summary>
           <div class="ts-body">
             <p>알려진 차이를 '실패 예상'으로 분리해 사유를 달고, 구현이 맞춰지면 러너가 '예상과 다름'을 알리게 했습니다. 시간 초과까지 통과로 보던 지점도 '통과'와 '판정 불능'을 구분해 신호 왜곡을 걷어 냈습니다.</p>
@@ -371,8 +357,8 @@ summary:hover .s{color:var(--blue)}
     <article class="project v-reveal">
       <h3>모꼬지</h3>
       <div><span class="ai-badge">Claude Code 기반 워크플로로 개발</span></div>
-      <p class="tag">기업과 단체의 MT, 워크숍, 연수 운영을 참가자 앱과 관리자 웹으로 통합한 B2B 서비스입니다. 참가자 앱 1.0 을 스토어에 출시했습니다.</p>
-      <p class="headline"><b>관리자 웹 초기 로드 -49%, 참가자 핵심 흐름 6개 E2E 자동화</b></p>
+      <p class="tag">기업과 단체의 MT, 워크숍, 연수 운영을 참가자 앱과 고객사 웹으로 통합한 B2B 서비스입니다. 참가자 앱 1.0 을 스토어에 출시했습니다.</p>
+      <p class="headline"><b>고객사 웹 초기 로드 -49%, 참가자 핵심 흐름 6개 E2E 자동화</b></p>
       <dl class="facts">
         <div><dt>기간</dt><dd>2026.06 ~<small>진행 중</small></dd></div>
         <div><dt>담당</dt><dd>앱, 웹, 백엔드<small>프론트 전반과 담당 기능의 API, 쿼리</small></dd></div>
@@ -393,14 +379,14 @@ summary:hover .s{color:var(--blue)}
             <li>참가자 앱 전 화면을 개발하고 1.0 을 스토어에 출시 (홈, 옵션 일정, 행사 초대, 약관 등)</li>
             <li>디자인 시스템 구축: 웹 43개·앱 27개 컴포넌트, Storybook 문서화, 외부 아이콘 라이브러리를 자체 아이콘으로 교체</li>
             <li>일정 로드맵 기능 개발 (웹 타임라인·A4 인쇄, 앱 화면)</li>
-            <li>관리자 웹 21개 화면의 간격을 공용 토큰으로 통일하고, 값을 직접 쓰면 CI가 자동 차단</li>
+            <li>고객사 웹 21개 화면의 간격을 공용 토큰으로 통일하고, 값을 직접 쓰면 CI가 자동 차단</li>
             <li>참가자가 가장 많이 걷는 6가지 흐름을 모바일 E2E 자동화로 묶어 매 배포 전 자동 검증</li>
           </ul>
           <p class="stack">React Native · Expo · React 19 · Vite · TanStack Router·Query · Zustand · Tailwind</p>
         </div>
         <div>
           <div class="fig">
-            <p class="cap">관리자 웹 초기 로드 번들</p>
+            <p class="cap">고객사 웹 초기 로드 번들</p>
             <div class="bar before" aria-label="초기 로드 539 킬로바이트">539 kB</div>
             <div class="bar after" aria-label="개선 후 276 킬로바이트, 약 51% 수준">276 kB</div>
             <p class="note">라우트별로 코드를 쪼개고, 라우트 파일에 섞여 있던 화면들을 분리해 실제로 갈라질 수 있는 구조로 먼저 바꿨습니다.</p>
