@@ -408,12 +408,6 @@ summary:hover .s{color:var(--blue)}
             <p>실제 브라우저·실기기 확인을 마지막 단계로 두고, 이 확인을 팀 검증 절차에 넣었습니다.</p>
           </div>
         </details>
-        <details>
-          <summary><span class="s">비로그인 접근이 필요한 엔드포인트가 식별자 추측 공격에 노출</span><span class="c"><span>인증 없는 응답이 평문 식별자를 그대로 받아 조회하는 패턴</span></span></summary>
-          <div class="ts-body">
-            <p>식별자를 서명된 불가추측 토큰으로 교체해 서버가 검증된 값으로만 조회하도록 하고, 응답 DTO를 조회용으로 분리해 민감 정보를 마스킹했습니다. 인증 예외는 해당 엔드포인트에만 한정해 보안 정책의 강도를 유지했습니다.</p>
-          </div>
-        </details>
       </div>
     </article>
 
@@ -634,15 +628,12 @@ summary:hover .s{color:var(--blue)}
       <div><dt>CI 검증 시간</dt><dd>-47%<small>로컬 자동화 스킬 적용 전후 비교 · 측정 상세 면접 시 공유</small></dd></div>
       <div><dt>MR 피드백 턴어라운드</dt><dd>-69%<small>팀 공용 스킬 배포 전후 비교 · 측정 상세 면접 시 공유</small></dd></div>
       <div><dt>자동화 스킬</dt><dd>5종<small>Figma 추출 · 화면 조립 · API 연결 · 테스트 작성</small></dd></div>
-      <div><dt>MCP 서버</dt><dd>2종<small>개발 사이클 관리 · 코드 품질 분석</small></dd></div>
     </dl>
 
     <h3 class="ai-sub">만든 것</h3>
     <ul class="dots ai-dots">
       <li><b>디자인 QA 스킬</b> — Figma 시안을 정본으로 두고 구현과의 차이를 자동 대조. 수정 전에 증거 테이블을 먼저 출력하도록 강제</li>
       <li><b>Figma → 화면 → API 자동화 파이프라인</b> — 기획이 바뀌면 변경 지점을 감지해 화면 조립, API 연결, 테스트 작성까지 이어 실행</li>
-      <li><b>개발 사이클 관리 MCP</b> — 계획·설계·구현·검증·반복 상태를 저장하고 다음 단계 진입 조건을 체크</li>
-      <li><b>코드 품질 분석 MCP</b> — 스펙과 구현 간 격차를 분석해 체크포인트와 회귀 규칙을 자동 관리</li>
       <li><b>검증 하네스</b> — 여러 저장소에 PLAN·작업 규칙·PR 검사·CI 실패 추적을 같은 방식으로 설치하고, 사용자 설정은 업데이트 중에도 보존. <a href="https://github.com/bangmim/codex-harness" target="_blank" rel="noopener">Codex</a> · <a href="https://github.com/bangmim/claude-harness" target="_blank" rel="noopener">Claude</a></li>
     </ul>
 
